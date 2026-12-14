@@ -53,19 +53,24 @@ function drawZoneWashes(ctx, state, palette) {
     ctx.fill();
   }
 
-  const deep = ZONES[3];
-  const pool = ctx.createRadialGradient(980, 560, 20, 980, 580, 200);
-  pool.addColorStop(0, 'rgba(6, 16, 22, 0.45)');
+  // Soft discs, not a clipped rectangle, so the deep pool has no vertical seam.
+  const pool = ctx.createRadialGradient(1000, 560, 8, 1000, 560, 230);
+  pool.addColorStop(0, 'rgba(6, 16, 22, 0.32)');
+  pool.addColorStop(0.62, 'rgba(6, 16, 22, 0.1)');
   pool.addColorStop(1, 'rgba(6, 16, 22, 0)');
   ctx.globalAlpha = 1;
   ctx.fillStyle = pool;
-  ctx.fillRect(deep.x0 - 40, 400, 280, 320);
-
-  ctx.fillStyle = 'rgba(12, 28, 24, 0.28)';
   ctx.beginPath();
-  ctx.ellipse(1160, 520, 90, 120, 0.2, 0, Math.PI * 2);
+  ctx.arc(1000, 560, 230, 0, Math.PI * 2);
   ctx.fill();
-  ctx.globalAlpha = 1;
+
+  const shade = ctx.createRadialGradient(1160, 500, 10, 1160, 510, 150);
+  shade.addColorStop(0, 'rgba(12, 28, 24, 0.3)');
+  shade.addColorStop(1, 'rgba(12, 28, 24, 0)');
+  ctx.fillStyle = shade;
+  ctx.beginPath();
+  ctx.arc(1160, 510, 150, 0, Math.PI * 2);
+  ctx.fill();
 }
 
 function drawCaustics(ctx, time, palette) {
@@ -166,7 +171,7 @@ function drawSurfaceLine(ctx, time, palette) {
 
 function drawZoneAim(ctx, state) {
   if (state.panel !== 'none') return;
-  if (state.phase === 'fight' || state.phase === 'fly') return;
+  if (state.phase !== 'aim' && state.phase !== 'charge') return;
   const x = state.phase === 'wait' || state.phase === 'bite' ? state.bobber?.x : state.aimX;
   if (x == null) return;
   ctx.save();

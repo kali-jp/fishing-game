@@ -35,7 +35,7 @@ const MOSS = '#1f6b45';
 const OX = '#8d2e24';
 
 export function drawHud(ctx, state) {
-  if (state.panel === 'title') return;
+  if (state.panel === 'title' || state.panel === 'ledger' || state.panel === 'dayend') return;
   const part = dayPart(state.minute);
   text(ctx, `${part}  ${clockLabel(state.minute)}`, 28, 36, {
     family: SERIF, weight: 560, size: 26, color: '#fffaf2',

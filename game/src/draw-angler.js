@@ -249,15 +249,15 @@ function drawBobber(ctx, state, end) {
   ctx.fillStyle = '#f4f1ea';
   ctx.fillRect(x - 1, y - 16, 2, 10);
   ctx.beginPath();
-  ctx.arc(x, y, 7.5, 0, Math.PI * 2);
+  ctx.arc(x, y, 9, 0, Math.PI * 2);
   ctx.fillStyle = '#f7f4ef';
   ctx.fill();
   ctx.beginPath();
-  ctx.arc(x, y, 7.5, Math.PI, 0);
+  ctx.arc(x, y, 9, Math.PI, 0);
   ctx.fillStyle = '#d23b32';
   ctx.fill();
   ctx.beginPath();
-  ctx.moveTo(x - 7.5, y);
+  ctx.moveTo(x - 9, y);
   ctx.lineTo(x + 7.5, y);
   ctx.strokeStyle = 'rgba(40, 16, 12, 0.35)';
   ctx.stroke();

@@ -14,11 +14,12 @@ export const ANGLER = { x: 124, foot: 286 };
 /** Rod from the hands to the tip. Tension bends the tip down toward the water. */
 export function rodPose(tension) {
   const bend = clamp(tension, 0, 1);
-  const butt = { x: 168, y: 262 };
-  const tip = { x: 292 + bend * 54, y: 138 + bend * 108 };
+  const butt = { x: 176, y: 256 };
+  // Rest tip sits high. A run pulls it down and forward; the shaft bows, it does not fold.
+  const tip = { x: 308 + bend * 64, y: 148 + bend * 62 };
   const mid = {
-    x: (butt.x + tip.x) * 0.5 + bend * 8,
-    y: (butt.y + tip.y) * 0.5 + 16 + bend * 36,
+    x: butt.x * 0.4 + tip.x * 0.6,
+    y: butt.y * 0.4 + tip.y * 0.6 + bend * 26,
   };
   return { butt, mid, tip, bend };
 }

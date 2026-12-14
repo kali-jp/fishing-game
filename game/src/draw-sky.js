@@ -37,10 +37,10 @@ const KEYS = [
 ];
 
 const CLOUDS = [
-  { x: 160, y: 78, s: 1.15, speed: 7 },
-  { x: 430, y: 58, s: 0.72, speed: 5 },
-  { x: 760, y: 84, s: 1.05, speed: 6 },
-  { x: 1040, y: 62, s: 0.8, speed: 4.5 },
+  { x: 620, y: 86, s: 1.05, speed: 4 },
+  { x: 250, y: 132, s: 0.62, speed: 6 },
+  { x: 470, y: 146, s: 0.5, speed: 5 },
+  { x: 900, y: 138, s: 0.7, speed: 4.2 },
 ];
 
 export function skyPalette(minute) {
@@ -181,19 +181,25 @@ export function drawFarBank(ctx, state, palette) {
   ctx.fill();
 
   ctx.fillStyle = palette.hill2;
-  for (let i = 0; i < 18; i += 1) {
-    const x = 30 + i * 68 + (i % 3) * 8;
+  for (let i = 0; i < 14; i += 1) {
+    const x = 48 + i * 66;
     if (x > 1000) continue;
-    const h = 28 + (i % 4) * 10;
-    const base = 268 + Math.sin(x * 0.02) * 4;
+    const h = 26 + ((i * 3) % 5) * 9;
+    const base = 274 + Math.sin(x * 0.02) * 5;
+    const canopy = 11 + (i % 3) * 4;
     ctx.beginPath();
     ctx.moveTo(x, base);
-    ctx.lineTo(x + 10, base - h);
-    ctx.lineTo(x + 22, base);
+    ctx.lineTo(x + 8, base - h * 0.72);
+    ctx.lineTo(x + 16, base);
     ctx.fill();
     ctx.beginPath();
-    ctx.ellipse(x + 11, base - h + 4, 12, 8, 0, 0, Math.PI * 2);
+    ctx.ellipse(x + 8, base - h * 0.62, canopy, canopy * 0.72, 0, 0, Math.PI * 2);
     ctx.fill();
+    if (i % 2 === 0) {
+      ctx.beginPath();
+      ctx.ellipse(x + 18, base - h * 0.4, canopy * 0.7, canopy * 0.5, 0.2, 0, Math.PI * 2);
+      ctx.fill();
+    }
   }
 
   drawBoathouse(ctx, palette);
@@ -258,7 +264,8 @@ function drawBoathouse(ctx, palette) {
 }
 
 export function drawHeron(ctx, time) {
-  const x = 430;
+  // Stands off the dock, clear of a cast into the reeds.
+  const x = 268;
   const y = SURFACE + 8;
   const bob = Math.sin(time * 0.7) * 1.2;
   ctx.strokeStyle = '#2a2624';

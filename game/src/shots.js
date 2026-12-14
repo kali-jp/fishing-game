@@ -45,7 +45,7 @@ function stageFight(state) {
     name: 'Reed Pike',
     kg: 2.8,
     zoneId: 'reeds',
-    distance: 21,
+    distance: 8,
     startDistance: 34,
     maxDistance: 56,
     stamina: 0.74,
@@ -68,10 +68,8 @@ function stageFight(state) {
     trash: false,
   };
   state.swimmers = [
-    swimmer('shiner', 'shallows', 340, 400, 1, 0.09),
-    swimmer('amber', 'reeds', 520, 500, -1, 0.5),
-    swimmer('silver', 'current', 780, 470, 1, 1.1),
-    swimmer('lantern', 'deep', 990, 600, -1, 4.2),
+    swimmer('shiner', 'shallows', 340, 440, 1, 0.09),
+    swimmer('amber', 'reeds', 500, 575, -1, 0.48),
   ];
   state.splashes = droplets(600, 470);
 }
@@ -116,12 +114,12 @@ function stageCast(state) {
     wanted: 'Current',
   };
   state.swimmers = [
-    swimmer('shiner', 'shallows', 320, 395, 1, 0.08),
-    swimmer('amber', 'reeds', 560, 510, 1, 0.55),
-    swimmer('pike', 'reeds', 640, 470, -1, 2.2),
-    swimmer('silver', 'current', 760, 450, 1, 1.05, true),
-    swimmer('lantern', 'deep', 1000, 610, -1, 5.1),
-    swimmer('ghost', 'willow', 1160, 480, -1, 1.4),
+    swimmer('shiner', 'shallows', 330, 430, 1, 0.08),
+    swimmer('amber', 'reeds', 545, 585, 1, 0.5),
+    swimmer('pike', 'reeds', 620, 445, -1, 1.7),
+    swimmer('silver', 'current', 940, 510, -1, 0.95, true),
+    swimmer('lantern', 'deep', 1030, 575, -1, 3.2),
+    swimmer('ghost', 'willow', 1160, 455, -1, 1.15),
   ];
 }
 
